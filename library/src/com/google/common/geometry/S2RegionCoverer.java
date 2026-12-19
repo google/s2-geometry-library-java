@@ -281,6 +281,11 @@ public final class S2RegionCoverer implements Serializable {
 
     /** Constructs a {@link S2RegionCoverer} with this Builders options. */
     public S2RegionCoverer build() {
+      Preconditions.checkArgument(
+          maxLevel >= minLevel,
+          "maxLevel (%s) must be greater than or equal to minLevel (%s)",
+          maxLevel,
+          minLevel);
       return new S2RegionCoverer(this);
     }
   }

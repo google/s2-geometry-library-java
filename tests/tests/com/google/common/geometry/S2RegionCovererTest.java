@@ -36,6 +36,11 @@ import org.junit.runners.JUnit4;
 @RunWith(JUnit4.class)
 public class S2RegionCovererTest extends GeometryTestCase {
 
+  @Test(expected = IllegalArgumentException.class)
+  public void testBuildRejectsMinLevelGreaterThanMaxLevel() {
+    S2RegionCoverer.builder().setMinLevel(20).setMaxLevel(10).build();
+  }
+
   @Test
   public void testRandomCells() {
     S2RegionCoverer coverer = S2RegionCoverer.builder().setMaxCells(1).build();
